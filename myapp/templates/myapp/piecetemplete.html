@@ -1,0 +1,122 @@
+{% extends "myapp/base.html" %}
+
+{% block content %}
+
+<style>
+/* Page background */
+.story-page {
+    background: #f9fafb;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+/* Container */
+.story-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Story row */
+.story {
+    display: flex;
+    gap: 35px;
+    background: #ffffff;
+    padding: 35px;
+    margin-bottom: 35px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* LEFT SIDE */
+.story-content {
+    flex: 2;
+}
+
+/* RIGHT SIDE */
+.story-image {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Image fix */
+.story-image img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;   /* SHOW FULL IMAGE */
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+/* Title */
+.story-content h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+/* Meta */
+.story-meta {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Text */
+.story-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #334155;
+    white-space: pre-line;
+}
+
+/* Divider */
+.story-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 25px 0;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+    .story {
+        flex-direction: column;
+    }
+}
+</style>
+
+<div class="story-page">
+    <div class="story-container">
+
+        {% for piece in all_pieces %}
+        <div class="story">
+
+            <!-- LEFT: STORY -->
+            <div class="story-content">
+                <h1>{{ piece.title }}</h1>
+
+                <div class="story-meta">
+                    <strong>Type:</strong> {{ piece.type }} |
+                    <strong>Artist:</strong> {{ piece.Aritist }} |
+                    <strong>Year:</strong> {{ piece.year }}
+                </div>
+
+                <div class="story-divider"></div>
+
+                <div class="story-text">
+                    {{ piece.details }}
+                </div>
+            </div>
+
+            <!-- RIGHT: IMAGE -->
+            <div class="story-image">
+                <img src="{{ piece.book.books_img }}" alt="{{ piece.title }}">
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

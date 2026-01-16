@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    /* Navbar */
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 10px 18px;
+            background: #ff4d4d;
+            color: #fff;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        nav a:hover {
+            background: #e60000;
+            transform: scale(1.05);
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+    
+    <nav>
+        <a href="{% url 'logout' %}">LOGOUT</a>
+    </nav>
+    
+
+    {% block content %}
+    <!-- page content goes here -->
+    {% endblock %}
+</body>
+</html>
